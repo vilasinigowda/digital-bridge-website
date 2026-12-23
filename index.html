@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DIGITAL BRIDGE | ಡಿಜಿಟಲ್ ಬ್ರಿಡ್ಜ್</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Kannada:wght@400;500;600;700&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#" onclick="showHome()"><span class="brand-icon">ಡಿ</span><span>DIGITAL BRIDGE<small>ಡಿಜಿಟಲ್ ಬ್ರಿಡ್ಜ್</small></span></a>
+    <nav><button class="text-btn" onclick="setLanguage('en')">English</button><button class="text-btn" onclick="setLanguage('kn')">ಕನ್ನಡ</button><button class="login-btn" onclick="showLogin()" data-i18n="login">Login</button></nav>
+  </header>
+
+  <main>
+    <section id="homeView">
+      <div class="hero">
+        <div class="hero-copy">
+          <span class="eyebrow" data-i18n="tagline">ONE PLATFORM · THREE ESSENTIAL SERVICES</span>
+          <h1 data-i18n="heroTitle">Your village, connected to better opportunities.</h1>
+          <p data-i18n="heroText">Find local work, access healthcare services and stay informed about Panchayat schemes and notices.</p>
+          <button class="primary-btn" onclick="showLogin()" data-i18n="getStarted">Get started</button>
+        </div>
+        <div class="hero-art"><div class="sun"></div><div class="hill hill1"></div><div class="hill hill2"></div><div class="house">🏡</div><div class="tree">🌳</div></div>
+      </div>
+      <section class="section-wrap">
+        <div class="section-heading"><span class="eyebrow" data-i18n="services">OUR SERVICES</span><h2 data-i18n="threeServices">Three services. One simple place.</h2></div>
+        <div class="service-grid">
+          <article class="service-card employment"><img class="pic" src="images/jobs.svg" alt="Workers in a village"><h3 data-i18n="employment">Employment</h3><p data-i18n="employmentDesc">Discover nearby jobs and daily-wage opportunities.</p><button class="arrow-btn" onclick="openSection('jobs')" data-i18n="explore">Explore →</button></article>
+          <article class="service-card health"><img class="pic" src="images/health.svg" alt="Doctor at a hospital"><h3 data-i18n="health">Healthcare</h3><p data-i18n="healthDesc">Find hospitals, doctors, blood donors and ambulance contacts.</p><button class="arrow-btn" onclick="openSection('health')" data-i18n="explore">Explore →</button></article>
+          <article class="service-card panchayat"><img class="pic" src="images/panchayat.svg" alt="Panchayat office"><h3 data-i18n="panchayat">Panchayat</h3><p data-i18n="panchayatDesc">Read local notices and apply for available schemes.</p><button class="arrow-btn" onclick="openSection('schemes')" data-i18n="explore">Explore →</button></article>
+        </div>
+      </section>
+      <section class="notice-strip"><div><span class="notice-icon">📢</span><div><strong data-i18n="stayUpdated">Stay informed</strong><p data-i18n="noticeText">Important village notices and scheme updates in one place.</p></div></div><button class="secondary-btn" onclick="openSection('schemes')" data-i18n="viewNotices">View notices</button></section>
+    </section>
+
+    <section id="loginView" class="hidden narrow">
+      <button class="back-btn" onclick="showHome()">← <span data-i18n="backHome">Back to home</span></button>
+      <div class="panel">
+        <span class="eyebrow" data-i18n="welcome">WELCOME TO DIGITAL BRIDGE</span><h2 data-i18n="loginTitle">Sign in to continue</h2>
+        <label data-i18n="accountType">Choose account type</label>
+        <select id="role" onchange="onRoleChange()"><option value="citizen">Citizen / ನಾಗರಿಕ</option><option value="provider">Job Provider / ಉದ್ಯೋಗದಾತ</option><option value="hospital">Hospital Staff / ಆಸ್ಪತ್ರೆ ಸಿಬ್ಬಂದಿ</option><option value="officer">Panchayat Officer / ಪಂಚಾಯತ್ ಅಧಿಕಾರಿ</option></select>
+        <label data-i18n="username">Username</label><input id="username" data-kn-ph="ಬಳಕೆದಾರ ಹೆಸರು ನಮೂದಿಸಿ" placeholder="Enter username">
+        <label data-i18n="password">Password</label><input id="password" type="password" data-kn-ph="ಪಾಸ್‌ವರ್ಡ್ ನಮೂದಿಸಿ" placeholder="Enter password">
+        <div id="codeWrap" class="hidden"><label data-i18n="accessCode">Staff access code</label><input id="accessCode" type="password" data-kn-ph="ಪ್ರವೇಶ ಕೋಡ್ ನಮೂದಿಸಿ" placeholder="Enter access code" autocomplete="off"><p class="hint" data-i18n="codeHint">Hospital staff and Panchayat officers need the access code issued by their office.</p></div>
+        <button class="primary-btn full" onclick="login()" data-i18n="signIn">Sign in</button>
+        <p class="hint" data-i18n="demoHint">Demo: use any username and password (at least 1 character).</p>
+        <p id="loginError" class="error"></p>
+      </div>
+    </section>
+
+    <section id="appView" class="hidden">
+      <div class="dashboard-head"><div><span class="eyebrow" data-i18n="dashboard">DASHBOARD</span><h2 id="welcomeUser">Welcome</h2><p id="roleLabel"></p></div><button class="secondary-btn" onclick="logout()" data-i18n="logout">Log out</button></div>
+      <div class="app-layout">
+        <aside class="side-nav">
+          <button id="nav_jobs" class="side-link active" onclick="openSection('jobs')">💼 <span data-i18n="employment">Employment</span></button>
+          <button id="nav_health" class="side-link" onclick="openSection('health')">🏥 <span data-i18n="health">Healthcare</span></button>
+          <button id="nav_schemes" class="side-link" onclick="openSection('schemes')">🏛️ <span data-i18n="panchayat">Panchayat</span></button>
+        </aside>
+        <div class="content-area">
+          <div id="jobsSection" class="content-section">
+            <div class="section-heading left"><span class="eyebrow" data-kn="ಸ್ಥಳೀಯ ಅವಕಾಶಗಳು">LOCAL OPPORTUNITIES</span><h2 data-i18n="findWork">Find work near you</h2></div><img class="pic banner" src="images/jobs.svg" alt="">
+            <div id="statsJobs" class="stats hidden"></div>
+            <div id="jobManager" class="panel hidden"><h3 data-i18n="postJob">Post a job</h3><div class="form-grid"><input id="jobTitle" data-kn-ph="ಕೆಲಸದ ಶೀರ್ಷಿಕೆ" placeholder="Job title / ಕೆಲಸ"><input id="jobPlace" data-kn-ph="ಗ್ರಾಮ / ಸ್ಥಳ" placeholder="Village / location"><input id="jobPay" data-kn-ph="ದಿನಗೂಲಿ / ಸಂಬಳ" placeholder="Daily wage / salary"><input id="jobPhone" data-kn-ph="ಸಂಪರ್ಕ ಸಂಖ್ಯೆ" placeholder="Contact number"></div><textarea id="jobDesc" data-kn-ph="ಕೆಲಸದ ವಿವರಣೆ" placeholder="Job description"></textarea>
+              <h4 class="sub-h" data-i18n="criteria">Eligibility criteria (only people who meet these can apply)</h4>
+              <div class="form-grid"><div><label class="lbl" data-i18n="minEdu">Minimum education</label><select id="jobEdu"></select></div><div><label class="lbl" data-i18n="minExp">Minimum experience (years)</label><input id="jobExp" type="number" min="0" max="50" data-kn-ph="0" placeholder="0"></div><div><label class="lbl" data-i18n="minAge">Minimum age</label><input id="jobMinAge" type="number" min="14" max="80" data-kn-ph="ಉದಾ: 18" placeholder="e.g. 18"></div><div><label class="lbl" data-i18n="maxAge">Maximum age</label><input id="jobMaxAge" type="number" min="14" max="80" data-kn-ph="ಉದಾ: 45" placeholder="e.g. 45"></div></div>
+              <input id="jobSkills" data-kn-ph="ಅಗತ್ಯ ಕೌಶಲ್ಯಗಳು, ಅಲ್ಪವಿರಾಮದಿಂದ ಬೇರ್ಪಡಿಸಿ (ಉದಾ: tractor, typing)" placeholder="Required skills, comma separated (optional) e.g. tractor, typing">
+              <button class="primary-btn" onclick="addJob()" data-i18n="publishJob">Publish job</button></div>
+            <input id="jobSearch" class="searchbar" data-kn-ph="🔍 ಶೀರ್ಷಿಕೆ, ಗ್ರಾಮ ಅಥವಾ ಕೆಲಸದಿಂದ ಹುಡುಕಿ" placeholder="🔍 Search jobs by title, village or work" oninput="renderAll()">
+            <div id="jobList" class="card-list"></div>
+            <div id="myJobApps" class="panel hidden"><h3 data-i18n="myApps">My job applications</h3><div id="myJobAppList" class="card-list"></div></div>
+            <div id="jobApplications" class="panel hidden"><h3 data-i18n="applications">Applications</h3><button class="small-btn" onclick="exportCsv('jobapps')" data-kn="⬇ CSV ಡೌನ್‌ಲೋಡ್">⬇ Download CSV</button><div id="jobAppList" class="card-list"></div></div>
+          </div>
+
+          <div id="healthSection" class="content-section hidden">
+            <div class="section-heading left"><span class="eyebrow" data-kn="ಆರೈಕೆ ಮತ್ತು ಬೆಂಬಲ">CARE &amp; SUPPORT</span><h2 data-i18n="healthServices">Healthcare services</h2></div><img class="pic banner" src="images/health.svg" alt="">
+            <div id="statsHealth" class="stats hidden"></div>
+            <div class="emergency-bar">🚑 Ambulance: <a href="tel:108">108</a> &nbsp;·&nbsp; 🆘 Emergency: <a href="tel:112">112</a> &nbsp;·&nbsp; <span data-i18n="sampleNote">Hospital details marked SAMPLE should be replaced with real local details.</span></div>
+            <div id="healthManager" class="panel hidden"><h3 data-i18n="manageHealth">Add healthcare information</h3><div class="form-grid"><input id="hospitalName" data-kn-ph="ಆಸ್ಪತ್ರೆ / ಕ್ಲಿನಿಕ್ ಹೆಸರು" placeholder="Hospital / clinic name"><input id="doctorName" data-kn-ph="ವೈದ್ಯರ ಹೆಸರು" placeholder="Doctor name"><input id="doctorTime" data-kn-ph="ಲಭ್ಯವಿರುವ ದಿನ ಮತ್ತು ಸಮಯ" placeholder="Available days and timing"><input id="hospitalAddress" data-kn-ph="ಆಸ್ಪತ್ರೆ ವಿಳಾಸ" placeholder="Hospital address"><input id="hospitalPhone" data-kn-ph="ಆಸ್ಪತ್ರೆ ಫೋನ್ ಸಂಖ್ಯೆ" placeholder="Hospital phone"><input id="ambulancePhone" data-kn-ph="ಆಂಬ್ಯುಲೆನ್ಸ್ ಸಂಖ್ಯೆ" placeholder="Ambulance number"></div><button class="primary-btn" onclick="addHospital()" data-i18n="saveInfo">Save information</button></div>
+            <div id="hospitalList" class="card-list"></div>
+            <div class="panel"><h3 data-i18n="bookAppointment">Book an appointment</h3><div class="form-grid"><input id="patientName" data-kn-ph="ರೋಗಿಯ ಹೆಸರು" placeholder="Patient name"><input id="patientPhone" data-kn-ph="ಫೋನ್ ಸಂಖ್ಯೆ" placeholder="Phone number"><input id="appointmentDoctor" data-kn-ph="ವೈದ್ಯರ ಹೆಸರು" placeholder="Doctor name"><input id="appointmentTime" type="datetime-local" aria-label="Preferred visit date and time"></div><textarea id="patientAddress" data-kn-ph="ರೋಗಿಯ ವಿಳಾಸ / ಪಿಕಪ್ ವಿಳಾಸ" placeholder="Patient address / pickup address"></textarea><button class="primary-btn" onclick="bookAppointment()" data-i18n="requestAppointment">Request appointment</button><p class="hint" data-i18n="appointmentHint">For emergencies, contact your local emergency service directly.</p></div>
+            <div id="myAppointments" class="panel hidden"><h3>My appointments / ನನ್ನ ಭೇಟಿಗಳು</h3><div id="myAppointmentList" class="card-list"></div></div>
+            <div class="panel"><h3 data-i18n="bloodDonors">Blood donor directory</h3><p class="hint nomt" data-i18n="bloodInfo">Register as a donor with your consent. Hospital staff verify donors. Always confirm availability and compatibility with medical staff.</p>
+              <div class="form-grid"><select id="donorFilterGroup" onchange="renderAll()"><option value="">All blood groups / ಎಲ್ಲಾ ಗುಂಪು</option></select><input id="donorFilterArea" data-kn-ph="ಗ್ರಾಮ / ಪ್ರದೇಶದಿಂದ ಹುಡುಕಿ" placeholder="Search by village / area" oninput="renderAll()"></div>
+              <div id="donorList" class="card-list"></div></div>
+            <div class="panel"><h3 data-i18n="registerDonor">Register as a blood donor</h3><div class="form-grid"><input id="donorName" data-kn-ph="ಪೂರ್ಣ ಹೆಸರು" placeholder="Full name"><select id="donorGroup"><option value="">Blood group</option></select><input id="donorPhone" type="tel" data-kn-ph="ಮೊಬೈಲ್ ಸಂಖ್ಯೆ (10 ಅಂಕಿಗಳು)" placeholder="Mobile number (10 digits)"><input id="donorArea" data-kn-ph="ಗ್ರಾಮ / ಪ್ರದೇಶ" placeholder="Village / area"><input id="donorAge" type="number" min="1" max="100" data-kn-ph="ವಯಸ್ಸು (18–65)" placeholder="Age (18–65)"><input id="donorWeight" type="number" min="1" max="200" data-kn-ph="ತೂಕ ಕೆ.ಜಿ. (ಕನಿಷ್ಠ 45)" placeholder="Weight in kg (min 45)"></div><label class="lbl" data-i18n="lastDonated">Last donated on (leave empty if never)</label><input id="donorLast" type="date"><label class="check"><input id="donorConsent" type="checkbox"> <span data-i18n="consent">I agree to show my name, blood group, area and phone number to logged-in users so they can contact me for blood.</span></label><button class="primary-btn" onclick="addDonor()" data-i18n="registerBtn">Register as donor</button><p id="donorMsg" class="error"></p></div>
+            <div class="panel"><h3 data-i18n="requestBlood">Request blood</h3><div class="form-grid"><input id="reqPatient" data-kn-ph="ರೋಗಿಯ ಹೆಸರು" placeholder="Patient name"><select id="reqGroup"><option value="">Blood group needed</option></select><input id="reqUnits" type="number" min="1" max="10" data-kn-ph="ಬೇಕಾದ ಯೂನಿಟ್‌ಗಳು (1–10)" placeholder="Units needed"><input id="reqPhone" type="tel" data-kn-ph="ಸಂಪರ್ಕ ಸಂಖ್ಯೆ (10 ಅಂಕಿಗಳು)" placeholder="Contact number (10 digits)"></div><input id="reqHospital" data-kn-ph="ರಕ್ತ ಬೇಕಾದ ಆಸ್ಪತ್ರೆ / ಸ್ಥಳ" placeholder="Hospital / place where blood is needed"><button class="primary-btn" onclick="requestBlood()" data-i18n="findMatching">Request &amp; find matching donors</button><p id="reqMsg" class="error"></p><div id="bloodMatch"></div></div>
+            <div id="bloodRequests" class="panel hidden"><h3 data-i18n="bloodRequests">Blood requests</h3><div id="bloodReqList" class="card-list"></div></div>
+            <div id="healthRequests" class="panel hidden"><h3 data-i18n="patientRequests">Patient requests</h3><div id="appointmentList" class="card-list"></div></div>
+          </div>
+
+          <div id="schemesSection" class="content-section hidden">
+            <div class="section-heading left"><span class="eyebrow" data-kn="ಗ್ರಾಮ ಮಾಹಿತಿ">VILLAGE INFORMATION</span><h2 data-i18n="schemesNotices">Schemes & notices</h2></div><img class="pic banner" src="images/panchayat.svg" alt="">
+            <div id="statsSchemes" class="stats hidden"></div>
+            <div id="schemeManager" class="panel hidden"><h3 data-i18n="addScheme">Add scheme or notice</h3><div class="form-grid"><input id="schemeTitle" data-kn-ph="ಶೀರ್ಷಿಕೆ" placeholder="Title"><select id="schemeKind"><option value="scheme" data-kn="ಪ್ರಕಾರ: ಯೋಜನೆ">Type: Scheme</option><option value="notice" data-kn="ಪ್ರಕಾರ: ಸೂಚನೆ">Type: Notice</option></select><select id="schemeCategory"><option value="Farmers" data-kn="ರೈತರು">Farmers</option><option value="Women & Children" data-kn="ಮಹಿಳೆಯರು ಮತ್ತು ಮಕ್ಕಳು">Women & Children</option><option value="Health" data-kn="ಆರೋಗ್ಯ">Health</option><option value="Housing" data-kn="ವಸತಿ">Housing</option><option value="Senior citizens" data-kn="ಹಿರಿಯ ನಾಗರಿಕರು">Senior citizens</option><option value="Youth & Education" data-kn="ಯುವಕರು ಮತ್ತು ಶಿಕ್ಷಣ">Youth & Education</option><option value="Employment" data-kn="ಉದ್ಯೋಗ">Employment</option><option value="Utilities" data-kn="ಮೂಲಸೌಕರ್ಯ">Utilities</option></select><input id="schemeDeadline" type="date" title="Last date (leave empty if open all year)"><input id="schemeOffice" data-kn-ph="ಕಚೇರಿ / ಸಂಪರ್ಕ ವಿವರಗಳು" placeholder="Office / contact details"></div><textarea id="schemeDesc" data-kn-ph="ವಿವರಗಳು ಮತ್ತು ಅರ್ಹತೆ" placeholder="Details and eligibility"></textarea><button class="primary-btn" onclick="addScheme()" data-i18n="publish">Publish</button></div>
+            <h3 class="sub-h" data-kn="📢 ಸೂಚನಾ ಫಲಕ">📢 Notice board</h3><div id="noticeList" class="card-list"></div>
+            <h3 class="sub-h" data-kn="ಸರ್ಕಾರಿ ಯೋಜನೆಗಳು">Government schemes</h3><div class="form-grid"><input id="schemeSearch" data-kn-ph="🔍 ಯೋಜನೆ ಹುಡುಕಿ (ಉದಾ: ಪಿಂಚಣಿ, ರೈತ, ವಸತಿ)" placeholder="🔍 Search schemes (e.g. pension, farmer, housing)" oninput="renderAll()"><select id="schemeCat" onchange="renderAll()"><option value="" data-kn="ಎಲ್ಲಾ ವರ್ಗಗಳು">All categories</option><option value="Farmers" data-kn="ರೈತರು">Farmers</option><option value="Women & Children" data-kn="ಮಹಿಳೆಯರು ಮತ್ತು ಮಕ್ಕಳು">Women & Children</option><option value="Health" data-kn="ಆರೋಗ್ಯ">Health</option><option value="Housing" data-kn="ವಸತಿ">Housing</option><option value="Senior citizens" data-kn="ಹಿರಿಯ ನಾಗರಿಕರು">Senior citizens</option><option value="Youth & Education" data-kn="ಯುವಕರು ಮತ್ತು ಶಿಕ್ಷಣ">Youth & Education</option><option value="Employment" data-kn="ಉದ್ಯೋಗ">Employment</option><option value="Utilities" data-kn="ಮೂಲಸೌಕರ್ಯ">Utilities</option></select></div>
+            <div id="schemeList" class="card-list"></div>
+            <div id="schemeApplyPanel" class="panel"><h3 data-i18n="applyScheme">Apply for a scheme</h3><div class="form-grid"><input id="applicantName" data-kn-ph="ಅರ್ಜಿದಾರರ ಹೆಸರು" placeholder="Applicant name"><input id="applicantPhone" data-kn-ph="ಫೋನ್ ಸಂಖ್ಯೆ" placeholder="Phone number"><select id="schemeApplied"></select></div><textarea id="applicantAddress" data-kn-ph="ವಿಳಾಸ ಮತ್ತು ಅರ್ಜಿಯ ವಿವರಗಳು" placeholder="Address and application details"></textarea><label class="check"><input id="docsReady" type="checkbox"> <span data-kn="ಯೋಜನೆಯ ವಿವರಗಳಲ್ಲಿ ಹೇಳಿರುವ ದಾಖಲೆಗಳು (ಉದಾ: ಆಧಾರ್, ಪಡಿತರ ಚೀಟಿ, ಬ್ಯಾಂಕ್ ಪಾಸ್‌ಬುಕ್) ನನ್ನ ಬಳಿ ಇವೆ.">I have the documents listed in the scheme details (e.g. Aadhaar, ration card, bank passbook).</span></label><button class="primary-btn" onclick="applyScheme()" data-i18n="submitApplication">Submit application</button></div>
+            <div id="schemeApplications" class="panel hidden"><h3 data-i18n="schemeApplications">Scheme applications</h3><button class="small-btn" onclick="exportCsv('schemeapps')" data-kn="⬇ CSV ಡೌನ್‌ಲೋಡ್">⬇ Download CSV</button><div id="schemeAppList" class="card-list"></div></div>
+            <div id="mySchemeApps" class="panel hidden"><h3 data-kn="ನನ್ನ ಯೋಜನೆ ಅರ್ಜಿಗಳು">My scheme applications</h3><div id="mySchemeAppList" class="card-list"></div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+  
+  <div id="applyModal" class="modal hidden" onclick="if(event.target===this)closeApply()"><div class="modal-box panel">
+    <h3 id="applyTitle">Apply</h3>
+    <div id="applyCriteria" class="criteria-box"></div>
+    <div class="form-grid"><input id="applName" data-kn-ph="ನಿಮ್ಮ ಪೂರ್ಣ ಹೆಸರು" placeholder="Your full name"><input id="applPhone" type="tel" data-kn-ph="ಮೊಬೈಲ್ ಸಂಖ್ಯೆ (10 ಅಂಕಿಗಳು)" placeholder="Mobile number (10 digits)"><input id="applAge" type="number" min="10" max="90" data-kn-ph="ನಿಮ್ಮ ವಯಸ್ಸು" placeholder="Your age"><div><select id="applEdu"></select></div><input id="applExp" type="number" min="0" max="60" data-kn-ph="ಅನುಭವದ ವರ್ಷಗಳು (ಇಲ್ಲದಿದ್ದರೆ 0)" placeholder="Years of experience (0 if none)"><input id="applSkills" data-kn-ph="ನಿಮ್ಮ ಕೌಶಲ್ಯಗಳು, ಅಲ್ಪವಿರಾಮದಿಂದ ಬೇರ್ಪಡಿಸಿ" placeholder="Your skills, comma separated"></div>
+    <p id="applyMsg" class="error"></p>
+    <button class="primary-btn" onclick="submitJobApplication()" data-i18n="checkApply">Check eligibility &amp; apply</button> <button class="secondary-btn" onclick="closeApply()" data-i18n="cancel">Cancel</button>
+  </div></div>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <footer><strong>DIGITAL BRIDGE · ಡಿಜಿಟಲ್ ಬ್ರಿಡ್ಜ್</strong><span data-i18n="footer">Connecting citizens with local services.</span><button class="text-btn" onclick="resetDemo()" data-kn="ಡೆಮೊ ಡೇಟಾ ಮರುಹೊಂದಿಸಿ">Reset demo data</button></footer>
+  <script src="app.js"></script>
+</body>
+</html>
